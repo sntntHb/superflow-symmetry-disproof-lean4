@@ -57,11 +57,6 @@ theorem fin4_cases_thm (x : Fin 4) :
   | 2, _ => exact Or.inr (Or.inr (Or.inl rfl))
   | 3, _ => exact Or.inr (Or.inr (Or.inr rfl))
 
-macro "fin_cases" x:ident : tactic =>
-  `(tactic| (first
-    | (guard_hyp $x:ident : Fin 2; rcases fin2_cases_thm $x:ident with h_fc | h_fc <;> subst h_fc)
-    | (guard_hyp $x:ident : Fin 3; rcases fin3_cases_thm $x:ident with h_fc | h_fc | h_fc <;> subst h_fc)
-    | (guard_hyp $x:ident : Fin 4; rcases fin4_cases_thm $x:ident with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)))
 
 @[simp] theorem fin4_val_0 : (0 : Fin 4).val = 0 := rfl
 @[simp] theorem fin4_val_1 : (1 : Fin 4).val = 1 := rfl
@@ -609,7 +604,7 @@ theorem allG2_nodup : allG2.Nodup := by decide
 
 theorem allG2_mem (g : G2Elem) : g ∈ allG2 := by
   cases g with | mk a b r =>
-  fin_cases a <;> fin_cases b <;> fin_cases r <;> decide
+  (first | (guard_hyp a : Fin 2; rcases fin2_cases_thm a with h_fc | h_fc <;> subst h_fc) | (guard_hyp a : Fin 3; rcases fin3_cases_thm a with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp a : Fin 4; rcases fin4_cases_thm a with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp b : Fin 2; rcases fin2_cases_thm b with h_fc | h_fc <;> subst h_fc) | (guard_hyp b : Fin 3; rcases fin3_cases_thm b with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp b : Fin 4; rcases fin4_cases_thm b with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp r : Fin 2; rcases fin2_cases_thm r with h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 3; rcases fin3_cases_thm r with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 4; rcases fin4_cases_thm r with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> decide
 
 /-- Explicit equality check for Mat4. -/
 def mat4Eq (A B : Mat4) : Bool :=
@@ -639,10 +634,10 @@ theorem mat4Mul_assoc (A B C : Mat4) :
   omega
 
 theorem mat4Mul_id_left (A : Mat4) : mat4Mul mat4Id A = A := by
-  funext i j; fin_cases i <;> simp [mat4Mul, mat4Id]
+  funext i j; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> simp [mat4Mul, mat4Id]
 
 theorem mat4Mul_id_right (A : Mat4) : mat4Mul A mat4Id = A := by
-  funext i j; fin_cases j <;> simp [mat4Mul, mat4Id]
+  funext i j; (first | (guard_hyp j : Fin 2; rcases fin2_cases_thm j with h_fc | h_fc <;> subst h_fc) | (guard_hyp j : Fin 3; rcases fin3_cases_thm j with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp j : Fin 4; rcases fin4_cases_thm j with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> simp [mat4Mul, mat4Id]
 
 theorem mat4Pow_add (A : Mat4) (m n : Nat) :
     mat4Mul (mat4Pow A m) (mat4Pow A n) = mat4Pow A (m + n) := by
@@ -686,7 +681,7 @@ theorem sPow_conj_g1g2 (r : Fin 4) (a b : Fin 3) :
     mat4Mul (mat4Pow sMat r.val) (mat4Mul (mat4Pow g1Mat a.val) (mat4Pow g2Mat b.val)) =
     mat4Mul (mat4Mul (mat4Pow g1Mat (g2Conj r a b).1.val) (mat4Pow g2Mat (g2Conj r a b).2.val))
             (mat4Pow sMat r.val) := by
-  fin_cases r <;> fin_cases a <;> fin_cases b <;> exact (mat4Eq_iff _ _).mp (by decide)
+  (first | (guard_hyp r : Fin 2; rcases fin2_cases_thm r with h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 3; rcases fin3_cases_thm r with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 4; rcases fin4_cases_thm r with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp a : Fin 2; rcases fin2_cases_thm a with h_fc | h_fc <;> subst h_fc) | (guard_hyp a : Fin 3; rcases fin3_cases_thm a with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp a : Fin 4; rcases fin4_cases_thm a with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp b : Fin 2; rcases fin2_cases_thm b with h_fc | h_fc <;> subst h_fc) | (guard_hyp b : Fin 3; rcases fin3_cases_thm b with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp b : Fin 4; rcases fin4_cases_thm b with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> exact (mat4Eq_iff _ _).mp (by decide)
 
 /-- The map `g2ToMat` is a group homomorphism into GL(4, Z). -/
 theorem g2ToMat_mul (x y : G2Elem) :
@@ -717,11 +712,11 @@ theorem g2ToMat_one : g2ToMat g2One = mat4Id :=
 
 theorem g2Mul_inv_left (x : G2Elem) : g2Mul (g2Inv x) x = g2One := by
   cases x with | mk a b r =>
-  fin_cases a <;> fin_cases b <;> fin_cases r <;> decide
+  (first | (guard_hyp a : Fin 2; rcases fin2_cases_thm a with h_fc | h_fc <;> subst h_fc) | (guard_hyp a : Fin 3; rcases fin3_cases_thm a with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp a : Fin 4; rcases fin4_cases_thm a with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp b : Fin 2; rcases fin2_cases_thm b with h_fc | h_fc <;> subst h_fc) | (guard_hyp b : Fin 3; rcases fin3_cases_thm b with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp b : Fin 4; rcases fin4_cases_thm b with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp r : Fin 2; rcases fin2_cases_thm r with h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 3; rcases fin3_cases_thm r with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 4; rcases fin4_cases_thm r with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> decide
 
 theorem g2Mul_inv_right (x : G2Elem) : g2Mul x (g2Inv x) = g2One := by
   cases x with | mk a b r =>
-  fin_cases a <;> fin_cases b <;> fin_cases r <;> decide
+  (first | (guard_hyp a : Fin 2; rcases fin2_cases_thm a with h_fc | h_fc <;> subst h_fc) | (guard_hyp a : Fin 3; rcases fin3_cases_thm a with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp a : Fin 4; rcases fin4_cases_thm a with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp b : Fin 2; rcases fin2_cases_thm b with h_fc | h_fc <;> subst h_fc) | (guard_hyp b : Fin 3; rcases fin3_cases_thm b with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp b : Fin 4; rcases fin4_cases_thm b with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp r : Fin 2; rcases fin2_cases_thm r with h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 3; rcases fin3_cases_thm r with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 4; rcases fin4_cases_thm r with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> decide
 
 theorem g2ToMat_inv_left (x : G2Elem) :
     mat4Mul (g2ToMat (g2Inv x)) (g2ToMat x) = mat4Id := by
@@ -769,7 +764,7 @@ theorem mat4Transpose_mul (A B : Mat4) :
   funext i j; simp only [mat4Transpose, mat4Mul, Int.mul_comm]
 
 theorem mat4Transpose_id : mat4Transpose mat4Id = mat4Id := by
-  funext i j; fin_cases i <;> fin_cases j <;> decide
+  funext i j; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp j : Fin 2; rcases fin2_cases_thm j with h_fc | h_fc <;> subst h_fc) | (guard_hyp j : Fin 3; rcases fin3_cases_thm j with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp j : Fin 4; rcases fin4_cases_thm j with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> decide
 
 theorem g2_preserves_gramB4 (x : G2Elem) :
     mat4Mul (mat4Mul (mat4Transpose (g2ToMat x)) gramB4) (g2ToMat x) = gramB4 := by
@@ -849,7 +844,7 @@ theorem g1Act_eq_elem {K : Type} [CRing K] (v : Fin 4 → K) :
     g1Act v = g2ActElem ⟨⟨1, by omega⟩, ⟨0, by omega⟩, ⟨0, by omega⟩⟩ v := by
   have hm : g2ToMat ⟨⟨1, by omega⟩, ⟨0, by omega⟩, ⟨0, by omega⟩⟩ = g1Mat := (mat4Eq_iff _ _).mp (by decide)
   unfold g2ActElem; rw [hm]
-  funext i; fin_cases i <;>
+  funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
     simp [g1Act, mat4Act, g1Mat, ofInt_zero, ofInt_one, ofInt_neg_one, CRing.sub,
       CRing.zero_add, CRing.add_zero, CRing.zero_mul, CRing.one_mul, CRing.neg_mul]
 
@@ -858,7 +853,7 @@ theorem g2Act_eq_elem {K : Type} [CRing K] (v : Fin 4 → K) :
     g2Act v = g2ActElem ⟨⟨0, by omega⟩, ⟨1, by omega⟩, ⟨0, by omega⟩⟩ v := by
   have hm : g2ToMat ⟨⟨0, by omega⟩, ⟨1, by omega⟩, ⟨0, by omega⟩⟩ = g2Mat := (mat4Eq_iff _ _).mp (by decide)
   unfold g2ActElem; rw [hm]
-  funext i; fin_cases i <;>
+  funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
     simp [g2Act, mat4Act, g2Mat, ofInt_zero, ofInt_one, ofInt_neg_one, CRing.sub,
       CRing.zero_add, CRing.add_zero, CRing.zero_mul, CRing.one_mul, CRing.neg_mul]
 
@@ -867,7 +862,7 @@ theorem sAct_eq_elem {K : Type} [CRing K] (v : Fin 4 → K) :
     sAct v = g2ActElem ⟨⟨0, by omega⟩, ⟨0, by omega⟩, ⟨1, by omega⟩⟩ v := by
   have hm : g2ToMat ⟨⟨0, by omega⟩, ⟨0, by omega⟩, ⟨1, by omega⟩⟩ = sMat := (mat4Eq_iff _ _).mp (by decide)
   unfold g2ActElem; rw [hm]
-  funext i; fin_cases i <;>
+  funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
     simp [sAct, mat4Act, sMat, ofInt_zero, ofInt_one,
       CRing.zero_add, CRing.add_zero, CRing.zero_mul, CRing.one_mul]
 
@@ -957,7 +952,7 @@ theorem g2_absolutely_irreducible {K : Type} [CField K]
         have := congrArg CRing.neg h0; rw [CRing.neg_neg, CRing.neg_zero] at this; exact this
       exact hw_nz this
     · have heq : (fun i => CRing.mul (CRing.neg w) (e4 i)) = sAct e1 := by
-        funext i; fin_cases i
+        funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc))
         · simp [e4, sAct, e1, CRing.mul_zero]
         · simp [e4, sAct, e1, CRing.mul_zero]
         · simp [e4, sAct, e1, CRing.mul_one]
@@ -976,7 +971,7 @@ theorem g2_absolutely_irreducible {K : Type} [CField K]
     intro h
     have hs := hW_s e4 h
     have heq : sAct e4 = e2 := by
-      funext i; fin_cases i <;> simp [sAct, e4, e2]
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> simp [sAct, e4, e2]
     rw [heq] at hs; exact hs
   have hs_e2 : W e2 → W e3 := by
     intro h
@@ -987,7 +982,7 @@ theorem g2_absolutely_irreducible {K : Type} [CField K]
         have := congrArg CRing.neg h0; rw [CRing.neg_neg, CRing.neg_zero] at this; exact this
       exact hw2_nz this
     · have heq : (fun i => CRing.mul (CRing.neg w2) (e3 i)) = sAct e2 := by
-        funext i; fin_cases i
+        funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc))
         · simp [e3, sAct, e2, CRing.mul_zero]
         · simp [e3, sAct, e2, CRing.mul_zero]
         · simp [e3, sAct, e2, CRing.mul_one]
@@ -1006,7 +1001,7 @@ theorem g2_absolutely_irreducible {K : Type} [CField K]
     intro h
     have hs := hW_s e3 h
     have heq : sAct e3 = e1 := by
-      funext i; fin_cases i <;> simp [sAct, e3, e1]
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> simp [sAct, e3, e1]
     rw [heq] at hs; exact hs
   -- w2 = w^2 also satisfies w2^2 + w2 + 1 = 0
   have hw2_eq : CRing.add (CRing.add (CRing.mul w2 w2) w2) CRing.one = CRing.zero := by
@@ -1028,7 +1023,7 @@ theorem g2_absolutely_irreducible {K : Type} [CField K]
   -- Notice: if (v 0 != 0 ∨ v 1 != 0), use v; if (v 2 != 0 ∨ v 3 != 0), use sAct v!
   have h_has_01 : ∃ u : Fin 4 → K, W u ∧ (u 0 ≠ CRing.zero ∨ u 1 ≠ CRing.zero) := by
     obtain ⟨i, hi⟩ := hv_nz
-    fin_cases i
+    (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc))
     · exact ⟨v, hv_mem, Or.inl hi⟩
     · exact ⟨v, hv_mem, Or.inr hi⟩
     · exact ⟨sAct v, hW_s v hv_mem, Or.inl hi⟩
@@ -1058,7 +1053,7 @@ theorem g2_absolutely_irreducible {K : Type} [CField K]
                (fun i => CRing.mul (CRing.mul (CRing.sub CRing.one z)
                                               (CRing.add (u 0) (CRing.mul z (u 1))))
                                    (match i.val with | 0 => CRing.one | 1 => CRing.neg z | _ => CRing.zero)) := by
-      funext i; fin_cases i
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc))
       · simp [g1Act, CRing.sub, CRing.mul_one, CRing.mul_neg, CRing.left_distrib,
           CRing.right_distrib, CRing.one_mul, CRing.neg_mul, CRing.neg_add, CRing.neg_neg]
         rw [← CRing.mul_assoc z z (u 1), ← hz2]
@@ -1158,7 +1153,7 @@ theorem g2_absolutely_irreducible {K : Type} [CField K]
     have hcomb := hW_smul invD _ (hW_add he2 (hW_smul (CRing.neg CRing.one) e1 he1))
     have heq : (fun i => CRing.mul invD (CRing.add (e2 i) (CRing.mul (CRing.neg CRing.one) (e1 i)))) =
                stdBasis ⟨1, by omega⟩ := by
-      funext i; fin_cases i
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc))
       · simp [e2, e1, stdBasis, CRing.neg_mul, CRing.one_mul, CRing.add_right_neg, CRing.mul_zero]
       · simp [e2, e1, stdBasis, CRing.neg_mul, CRing.one_mul, CRing.neg_neg]
         rw [CRing.add_comm (CRing.neg w2) w]
@@ -1171,7 +1166,7 @@ theorem g2_absolutely_irreducible {K : Type} [CField K]
     have hcomb := hW_add he1 (hW_smul w _ hb1)
     have heq : (fun i => CRing.add (e1 i) (CRing.mul w (stdBasis ⟨1, by omega⟩ i))) =
                stdBasis ⟨0, by omega⟩ := by
-      funext i; fin_cases i
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc))
       · simp [e1, stdBasis, CRing.mul_zero, CRing.add_zero]
       · simp [e1, stdBasis, CRing.mul_one, CRing.add_left_neg]
       · simp [e1, stdBasis, CRing.mul_zero, CRing.add_zero]
@@ -1181,12 +1176,12 @@ theorem g2_absolutely_irreducible {K : Type} [CField K]
   have hb3 : W (stdBasis ⟨3, by omega⟩) := by
     have hs := hW_s _ hb0
     have heq : sAct (stdBasis (K := K) ⟨0, by omega⟩) = stdBasis ⟨3, by omega⟩ := by
-      funext i; fin_cases i <;> simp [sAct, stdBasis]
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> simp [sAct, stdBasis]
     rw [heq] at hs; exact hs
   have hb2 : W (stdBasis ⟨2, by omega⟩) := by
     have hs := hW_s _ hb1
     have heq : sAct (stdBasis (K := K) ⟨1, by omega⟩) = stdBasis ⟨2, by omega⟩ := by
-      funext i; fin_cases i <;> simp [sAct, stdBasis]
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> simp [sAct, stdBasis]
     rw [heq] at hs; exact hs
   -- Any u in K^4 is u0*b0 + u1*b1 + u2*b2 + u3*b3, hence in W!
   intro target
@@ -1197,7 +1192,7 @@ theorem g2_absolutely_irreducible {K : Type} [CField K]
                  (CRing.mul (target 1) (stdBasis ⟨1, by omega⟩ i)))
       (CRing.add (CRing.mul (target 2) (stdBasis ⟨2, by omega⟩ i))
                  (CRing.mul (target 3) (stdBasis ⟨3, by omega⟩ i)))) = target := by
-    funext i; fin_cases i <;>
+    funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
       simp [stdBasis, CRing.mul_one, CRing.mul_zero, CRing.add_zero, CRing.zero_add]
   rw [heq] at hsum; exact hsum
 
@@ -1225,7 +1220,7 @@ theorem g2SuperflowVF_eval {K : Type} [CRing K] (x : Fin 4 → K) (r : Fin 4) :
       | 1 => CRing.sub (CRing.mul (x 1) (x 1)) (CRing.add (CRing.mul (x 0) (x 1)) (CRing.mul (x 0) (x 1)))
       | 2 => CRing.sub (CRing.mul (x 2) (x 2)) (CRing.add (CRing.mul (x 2) (x 3)) (CRing.mul (x 2) (x 3)))
       | _ => CRing.sub (CRing.mul (x 3) (x 3)) (CRing.add (CRing.mul (x 2) (x 3)) (CRing.mul (x 2) (x 3))) := by
-  fin_cases r <;>
+  (first | (guard_hyp r : Fin 2; rcases fin2_cases_thm r with h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 3; rcases fin3_cases_thm r with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 4; rcases fin4_cases_thm r with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
     simp [QuadVF.eval, finSum, g2SuperflowVF, CRing.sub, CRing.zero_mul, CRing.one_mul,
       CRing.neg_mul, CRing.two_mul, CRing.zero_add, CRing.add_zero] <;>
     try rw [CRing.add_comm]
@@ -1276,7 +1271,7 @@ theorem cr_step2 {K : Type} [CRing K] (a b c : K) :
 theorem g2SuperflowVF_eqv_g1 {K : Type} [CRing K] (x : Fin 4 → K) (r : Fin 4) :
     g2SuperflowVF.eval (g1Act x) r = g1Act (g2SuperflowVF.eval x) r := by
   rw [g2SuperflowVF_eval]
-  fin_cases r
+  (first | (guard_hyp r : Fin 2; rcases fin2_cases_thm r with h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 3; rcases fin3_cases_thm r with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 4; rcases fin4_cases_thm r with h_fc | h_fc | h_fc | h_fc <;> subst h_fc))
   · simp [g1Act, g2SuperflowVF_eval, CRing.sub, CRing.neg_mul,
       CRing.left_distrib, CRing.mul_neg, CRing.neg_add, CRing.neg_neg]
     rw [CRing.mul_comm (x 1) (x 0)]
@@ -1291,7 +1286,7 @@ theorem g2SuperflowVF_eqv_g1 {K : Type} [CRing K] (x : Fin 4 → K) (r : Fin 4) 
 theorem g2SuperflowVF_eqv_g2 {K : Type} [CRing K] (x : Fin 4 → K) (r : Fin 4) :
     g2SuperflowVF.eval (g2Act x) r = g2Act (g2SuperflowVF.eval x) r := by
   rw [g2SuperflowVF_eval]
-  fin_cases r
+  (first | (guard_hyp r : Fin 2; rcases fin2_cases_thm r with h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 3; rcases fin3_cases_thm r with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 4; rcases fin4_cases_thm r with h_fc | h_fc | h_fc | h_fc <;> subst h_fc))
   · simp [g2Act, g2SuperflowVF_eval]
   · simp [g2Act, g2SuperflowVF_eval]
   · simp [g2Act, g2SuperflowVF_eval, CRing.sub, CRing.neg_mul,
@@ -1305,7 +1300,7 @@ theorem g2SuperflowVF_eqv_g2 {K : Type} [CRing K] (x : Fin 4 → K) (r : Fin 4) 
 
 theorem g2SuperflowVF_eqv_s {K : Type} [CRing K] (x : Fin 4 → K) (r : Fin 4) :
     g2SuperflowVF.eval (sAct x) r = sAct (g2SuperflowVF.eval x) r := by
-  fin_cases r <;> simp [sAct, g2SuperflowVF_eval]
+  (first | (guard_hyp r : Fin 2; rcases fin2_cases_thm r with h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 3; rcases fin3_cases_thm r with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 4; rcases fin4_cases_thm r with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> simp [sAct, g2SuperflowVF_eval]
   · rw [CRing.mul_comm (x 1) (x 0)]
   · rw [CRing.mul_comm (x 1) (x 0)]
 
@@ -1456,7 +1451,7 @@ theorem mat4Act_mul {K : Type} [CRing K] (A B : Mat4) (v : Fin 4 → K) :
             (fun j => CRing.ofInt (B 2 j)) (fun j => CRing.ofInt (B 3 j))
 
 theorem mat4Act_id {K : Type} [CRing K] (v : Fin 4 → K) : mat4Act mat4Id v = v := by
-  funext i; fin_cases i <;>
+  funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
     simp [mat4Act, mat4Id, ofInt_zero, ofInt_one, CRing.zero_mul, CRing.one_mul,
       CRing.zero_add, CRing.add_zero]
 
@@ -1483,15 +1478,15 @@ theorem g2SuperflowVF_eqv {K : Type} [CRing K] (g : G2Elem) (x : Fin 4 → K) (r
       have h2 : g2SuperflowVF.eval (actM u) = actM (g2SuperflowVF.eval u) := funext (heqv u)
       rw [h2, ← hM]
   have hg1_m : ∀ u : Fin 4 → K, mat4Act g1Mat u = g1Act u := by
-    intro u; funext i; fin_cases i <;>
+    intro u; funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
       simp [mat4Act, g1Mat, g1Act, ofInt_zero, ofInt_one, ofInt_neg_one, CRing.sub,
         CRing.zero_mul, CRing.one_mul, CRing.neg_mul, CRing.zero_add, CRing.add_zero]
   have hg2_m : ∀ u : Fin 4 → K, mat4Act g2Mat u = g2Act u := by
-    intro u; funext i; fin_cases i <;>
+    intro u; funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
       simp [mat4Act, g2Mat, g2Act, ofInt_zero, ofInt_one, ofInt_neg_one, CRing.sub,
         CRing.zero_mul, CRing.one_mul, CRing.neg_mul, CRing.zero_add, CRing.add_zero]
   have hs_m : ∀ u : Fin 4 → K, mat4Act sMat u = sAct u := by
-    intro u; funext i; fin_cases i <;>
+    intro u; funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
       simp [mat4Act, sMat, sAct, ofInt_zero, ofInt_one,
         CRing.zero_mul, CRing.one_mul, CRing.zero_add, CRing.add_zero]
   unfold g2ActElem g2ToMat
@@ -1538,7 +1533,7 @@ theorem g2SuperflowVF_unique {K : Type} [CRing K] [CharNot23 K] (P : QuadVF K 4)
   have hc33 : c 3 3 = c 2 2 := by
     have h := hg2_0 (stdBasis 2)
     have hg : g2Act (stdBasis (K := K) 2) = stdBasis 3 := by
-      funext i; fin_cases i <;>
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
         simp [g2Act, stdBasis, CRing.neg_zero, CRing.sub_zero]
     rw [hg, QuadVF.eval_basis, QuadVF.eval_basis] at h
     exact h
@@ -1560,10 +1555,10 @@ theorem g2SuperflowVF_unique {K : Type} [CRing K] [CharNot23 K] (P : QuadVF K 4)
   have hc22 : c 2 2 = CRing.zero := by
     have h := hg1 (stdBasis 2) 0
     have hg : g1Act (stdBasis (K := K) 2) = stdBasis 2 := by
-      funext i; fin_cases i <;>
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
         simp [g1Act, stdBasis, CRing.neg_zero, CRing.sub_self]
     have hs2 : sAct (sAct (stdBasis (K := K) 2)) = stdBasis 3 := by
-      funext i; fin_cases i <;> simp [sAct, stdBasis]
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> simp [sAct, stdBasis]
     rw [hg] at h
     simp only [g1Act] at h
     rw [hP1_s2, hs2, QuadVF.eval_basis, QuadVF.eval_basis] at h
@@ -1580,7 +1575,7 @@ theorem g2SuperflowVF_unique {K : Type} [CRing K] [CharNot23 K] (P : QuadVF K 4)
   have hc03_eq : c 0 3 = c 0 2 := by
     have h := hg2_0 (stdBasisPair 0 2)
     have hg : g2Act (stdBasisPair (K := K) 0 2) = stdBasisPair 0 3 := by
-      funext i; fin_cases i <;>
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
         simp [g2Act, stdBasisPair, stdBasis, CRing.add_zero, CRing.zero_add,
           CRing.neg_zero, CRing.sub_zero]
     rw [hg, P.eval_basis_pair 0 3 0 (by decide), P.eval_basis_pair 0 2 0 (by decide)] at h
@@ -1613,7 +1608,7 @@ theorem g2SuperflowVF_unique {K : Type} [CRing K] [CharNot23 K] (P : QuadVF K 4)
   have hc13_eq : c 1 3 = c 1 2 := by
     have h := hg2_0 (stdBasisPair 1 2)
     have hg : g2Act (stdBasisPair (K := K) 1 2) = stdBasisPair 1 3 := by
-      funext i; fin_cases i <;>
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
         simp [g2Act, stdBasisPair, stdBasis, CRing.add_zero, CRing.zero_add,
           CRing.neg_zero, CRing.sub_zero]
     rw [hg, P.eval_basis_pair 1 3 0 (by decide), P.eval_basis_pair 1 2 0 (by decide)] at h
@@ -1646,10 +1641,10 @@ theorem g2SuperflowVF_unique {K : Type} [CRing K] [CharNot23 K] (P : QuadVF K 4)
   have hc11 : c 1 1 = CRing.zero := by
     have h := hg1 (stdBasis 0) 0
     have hg : g1Act (stdBasis (K := K) 0) = stdBasis 1 := by
-      funext i; fin_cases i <;>
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
         simp [g1Act, stdBasis, CRing.neg_zero, CRing.sub_zero]
     have hs2 : sAct (sAct (stdBasis (K := K) 0)) = stdBasis 1 := by
-      funext i; fin_cases i <;> simp [sAct, stdBasis]
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> simp [sAct, stdBasis]
     rw [hg] at h
     simp only [g1Act] at h
     rw [hP1_s2, hs2, QuadVF.eval_basis, QuadVF.eval_basis] at h
@@ -1667,7 +1662,7 @@ theorem g2SuperflowVF_unique {K : Type} [CRing K] [CharNot23 K] (P : QuadVF K 4)
       simp [QuadVF.eval, finSum, g1Act, stdBasis, CRing.sub, CRing.zero_add, CRing.add_zero,
         CRing.mul_zero, CRing.neg_mul_neg, CRing.mul_one, c]
     have hs2 : sAct (sAct (stdBasis (K := K) 1)) = stdBasis 0 := by
-      funext i; fin_cases i <;> simp [sAct, stdBasis]
+      funext i; (first | (guard_hyp i : Fin 2; rcases fin2_cases_thm i with h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 3; rcases fin3_cases_thm i with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp i : Fin 4; rcases fin4_cases_thm i with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> simp [sAct, stdBasis]
     rw [hval] at h
     simp only [g1Act] at h
     rw [hP1_s2, hs2, QuadVF.eval_basis] at h
@@ -1687,7 +1682,7 @@ theorem g2SuperflowVF_unique {K : Type} [CRing K] [CharNot23 K] (P : QuadVF K 4)
   -- 8. Conclude for all 4 components r in Fin 4 via s-equivariance!
   refine ⟨c 0 0, ?_⟩
   intro x r
-  fin_cases r
+  (first | (guard_hyp r : Fin 2; rcases fin2_cases_thm r with h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 3; rcases fin3_cases_thm r with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp r : Fin 4; rcases fin4_cases_thm r with h_fc | h_fc | h_fc | h_fc <;> subst h_fc))
   · exact hP0_all x
   · change P.eval x 1 = CRing.mul (c 0 0) (g2SuperflowVF.eval x 1)
     rw [hP1_s2, hP0_all]
@@ -1740,7 +1735,7 @@ theorem allH12_nodup : allH12.Nodup := by decide
 
 theorem allH12_mem (g : H12Elem) : g ∈ allH12 := by
   cases g with | mk a b c =>
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
+  (first | (guard_hyp a : Fin 2; rcases fin2_cases_thm a with h_fc | h_fc <;> subst h_fc) | (guard_hyp a : Fin 3; rcases fin3_cases_thm a with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp a : Fin 4; rcases fin4_cases_thm a with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp b : Fin 2; rcases fin2_cases_thm b with h_fc | h_fc <;> subst h_fc) | (guard_hyp b : Fin 3; rcases fin3_cases_thm b with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp b : Fin 4; rcases fin4_cases_thm b with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp c : Fin 2; rcases fin2_cases_thm c with h_fc | h_fc <;> subst h_fc) | (guard_hyp c : Fin 3; rcases fin3_cases_thm c with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp c : Fin 4; rcases fin4_cases_thm c with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> decide
 
 /-- Generators of H_n = D3 x C2 acting on K^n (for any n >= 3):
     - rAct: acts by R = [[0,-1],[1,-1]] on (x0, x1) and identity on x_k (k >= 2).
@@ -1812,7 +1807,7 @@ theorem h12Act_faithful {K : Type} [CField K] [CharNot23 K] {n : Nat} (hn : n �
     cases g1 with | mk a1 b1 c1 =>
     cases g2 with | mk a2 b2 c2 =>
     simp only at h2 ⊢
-    fin_cases c1 <;> fin_cases c2 <;> simp [iterAct, tauAct, stdBasis] at h2 ⊢
+    (first | (guard_hyp c1 : Fin 2; rcases fin2_cases_thm c1 with h_fc | h_fc <;> subst h_fc) | (guard_hyp c1 : Fin 3; rcases fin3_cases_thm c1 with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp c1 : Fin 4; rcases fin4_cases_thm c1 with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp c2 : Fin 2; rcases fin2_cases_thm c2 with h_fc | h_fc <;> subst h_fc) | (guard_hyp c2 : Fin 3; rcases fin3_cases_thm c2 with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp c2 : Fin 4; rcases fin4_cases_thm c2 with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> simp [iterAct, tauAct, stdBasis] at h2 ⊢
     all_goals first | rfl | exact absurd h2 hneg1_ne_1 | exact absurd h2.symm hneg1_ne_1
   -- Next show g1.a = g2.a and g1.b = g2.b by evaluating at e0 and e1 at coords 0 and 1
   have htau_fix01 : ∀ (k : Nat) (x : Fin n → K),
@@ -1846,7 +1841,7 @@ theorem h12Act_faithful {K : Type} [CField K] [CharNot23 K] {n : Nat} (hn : n �
   have h11 := congrFun (heq (stdBasis ⟨1, by omega⟩)) ⟨1, by omega⟩
   unfold h12Act at h00 h01' h10 h11
   simp only [he0_tau, he1_tau] at h00 h01' h10 h11
-  fin_cases a1 <;> fin_cases b1 <;> fin_cases a2 <;> fin_cases b2 <;>
+  (first | (guard_hyp a1 : Fin 2; rcases fin2_cases_thm a1 with h_fc | h_fc <;> subst h_fc) | (guard_hyp a1 : Fin 3; rcases fin3_cases_thm a1 with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp a1 : Fin 4; rcases fin4_cases_thm a1 with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp b1 : Fin 2; rcases fin2_cases_thm b1 with h_fc | h_fc <;> subst h_fc) | (guard_hyp b1 : Fin 3; rcases fin3_cases_thm b1 with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp b1 : Fin 4; rcases fin4_cases_thm b1 with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp a2 : Fin 2; rcases fin2_cases_thm a2 with h_fc | h_fc <;> subst h_fc) | (guard_hyp a2 : Fin 3; rcases fin3_cases_thm a2 with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp a2 : Fin 4; rcases fin4_cases_thm a2 with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;> (first | (guard_hyp b2 : Fin 2; rcases fin2_cases_thm b2 with h_fc | h_fc <;> subst h_fc) | (guard_hyp b2 : Fin 3; rcases fin3_cases_thm b2 with h_fc | h_fc | h_fc <;> subst h_fc) | (guard_hyp b2 : Fin 4; rcases fin4_cases_thm b2 with h_fc | h_fc | h_fc | h_fc <;> subst h_fc)) <;>
     simp [iterAct, rAct, jAct, stdBasis, CRing.sub,
       CRing.neg_zero, CRing.add_zero, CRing.zero_add, CRing.neg_neg,
       CRing.add_left_neg] at h00 h01' h10 h11 ⊢
