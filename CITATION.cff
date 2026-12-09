@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software or formalization, please cite it as below."
+title: "Disproof of Problem 11 on Minimal Symmetry Groups of Projective Superflows (arXiv:1609.09842)"
+authors:
+  - family-names: Takeyama
+    given-names: Keito
+repository-code: "https://github.com/sntntHb/superflow-symmetry-disproof-lean4"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-09"
