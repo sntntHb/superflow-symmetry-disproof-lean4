@@ -3,6 +3,7 @@
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0_(Init--only)-blue)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![unsolved-science PR #4731](https://img.shields.io/badge/unsolved--science-PR%20%234731-purple)](https://github.com/Okidoki9903/unsolved-science/pull/4731)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24990792.svg)](https://doi.org/10.5281/zenodo.24990792)
 
 Standalone pure Lean 4 (`v4.36.0`, `Init`-only, zero external imports, zero custom axioms) disproof of **Section 8, Problem 11** (`source/main.tex`, lines 248–270) of G. Alkauskas, *Algebraic functions with Fermat property, eigenvalues of transfer operator and Riemann zeros, and other open problems* (`arXiv:1609.09842`, `FORM-20739`).
 
