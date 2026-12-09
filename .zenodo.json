@@ -1,0 +1,23 @@
+{
+  "title": "Disproof of Problem 11 on Minimal Symmetry Groups of Projective Superflows (arXiv:1609.09842)",
+  "description": "Standalone pure Lean 4 (v4.36.0, Init-only, zero external imports, zero custom axioms) disproof of Section 8, Problem 11 (source/main.tex, lines 248–270) of G. Alkauskas, Algebraic functions with Fermat property, eigenvalues of transfer operator and Riemann zeros, and other open problems (arXiv:1609.09842, FORM-20739).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Takeyama, Keito"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "mathematics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:1609.09842",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ]
+}
